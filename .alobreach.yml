@@ -1,0 +1,17 @@
+# Alobreach configuration for this fork (every key is optional).
+ecosystem: maven
+java: 17
+# The parent pom lives in knowage-ce-parent (see .mvn/maven.config). Only the modules that use the upgraded
+# library and the modules they depend on are built.
+build: "mvn -B -ntp -fae -DskipTests compile -pl ../knowageutils,../knowage-core -am"
+# The project's own default: its parent pom skips the unit tests (skipTests=true).
+test: "mvn -B -ntp -fae test -pl ../knowageutils,../knowage-core -am"
+capture:
+  enabled: false
+model:
+  provider: anthropic
+  model: claude-opus-5-5
+share_outcomes: false
+limits:
+  max_files_changed: 15
+  max_lines_changed: 400
